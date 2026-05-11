@@ -66,8 +66,8 @@ const StegoScanner = () => {
             <motion.div className="absolute inset-0 flex items-center justify-center" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
               <div className="bg-white dark:bg-black/80 backdrop-blur-md p-6 rounded-2xl border border-blue-500/50 text-center">
                 <Search className="mx-auto mb-2 text-blue-400 animate-bounce" />
-                <p className="font-mono text-[10px] text-blue-300 uppercase tracking-widest">Scanning Medical Metadata...</p>
-                <p className="text-lg font-black text-slate-900 dark:text-white mt-2 tracking-tighter">AES_ENCRYPTED_ID_882.bin</p>
+                <p className="font-mono text-[10px] text-blue-300 uppercase tracking-widest">Analyzing Medical Image Quality...</p>
+                <p className="text-lg font-black text-slate-900 dark:text-white mt-2 tracking-tighter">STEGO_IMAGE_GENERATED.png</p>
               </div>
             </motion.div>
           </>
@@ -86,27 +86,9 @@ const DetailModal = ({ type, onClose }) => {
   const details = {
     img: {
       title: "Image Steganography",
-      tech: "LSB & DCT Manipulation",
-      explanation: "The core of our Layer-2 security. It hides encrypted medical data by replacing the least significant bits of pixel color values. In 24-bit medical scans, each pixel has 3 bytes (RGB). Changing 1 bit per byte allows for massive data storage without human-perceivable color shifts, preserving diagnostic integrity.",
-      process: ["Binary Conversion", "Pixel Traversal", "LSB Substitution", "Lossless Compression (PNG/BMP)"]
-    },
-    aud: {
-      title: "Audio Steganography",
-      tech: "Low-Bit Encoding & Echo Hiding",
-      explanation: "Utilized for securing clinical voice notes. Data is hidden in the 'masking' threshold of sound waves or by adding a very slight echo that represents a bit of data, making the secret clinical instructions undetectable to unauthorized listeners.",
-      process: ["Sampling rate analysis", "Frequency masking", "Phase coding", "Echo resonance injection"]
-    },
-    vid: {
-      title: "Video Steganography",
-      tech: "H.264/AVC Bitstream Embedding",
-      explanation: "The ultimate carrier for large medical databases. Since surgical videos are sequences of frames, we can hide different parts of an encrypted patient history in different frames or even in the motion vectors between frames.",
-      process: ["Frame decomposition", "Intra-frame LSB", "Inter-frame motion vectoring", "Re-multiplexing"]
-    },
-    txt: {
-      title: "Text Steganography",
-      tech: "Whitespace & Semantic Coding",
-      explanation: "The most subtle form for protecting EHR (Electronic Health Records). Hides sensitive keys in plain text reports by adding extra spaces at the end of lines or using invisible zero-width characters that don't affect the document's appearance.",
-      process: ["Zero-width character mapping", "Whitespace encoding", "Synonym substitution", "Line-shift coding"]
+      tech: "K-Bit LSB Steganography",
+      explanation: "The proposed framework securely embeds confidential medical images inside RGB cover images using K-bit LSB steganography. The embedding process preserves image quality while maintaining high imperceptibility and secure medical data transmission.",
+      process: ["Medical Image Selection", "RGB Pixel Processing", "K-Bit LSB Embedding", "Stego Image Generation"]
     }
   };
 
@@ -376,8 +358,8 @@ const LandingPage = () => {
       <section className="h-screen flex flex-col items-center justify-center relative overflow-hidden text-center px-4">
         <AntigravityBackground />
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="z-10 mt-16 flex flex-col items-center">
-          <div className="mb-6 inline-flex items-center gap-2 px-4 py-1 rounded-full border border-blue-500/30 bg-blue-100 dark:bg-blue-500/10 text-blue-500 text-[10px] font-bold uppercase tracking-[0.2em]"><Activity size={14} className="animate-pulse" /> Digital Cryptography & Steganography</div>
-          <h2 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-400 mb-2 uppercase tracking-widest opacity-80 italic">Securing Confidential Medical Images using</h2>
+          <div className="mb-6 inline-flex items-center gap-2 px-4 py-1 rounded-full border border-blue-500/30 bg-blue-100 dark:bg-blue-500/10 text-blue-500 text-[10px] font-bold uppercase tracking-[0.2em]"><Activity size={14} className="animate-pulse" /> Medical Image Steganography</div>
+          <h2 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-400 mb-2 uppercase tracking-widest opacity-80 italic">Secure Medical Image Transmission using</h2>
           <h1 className="text-[4rem] md:text-[7rem] lg:text-[8rem] font-black tracking-tighter leading-none mb-10 text-slate-900 dark:text-white uppercase italic">STEGANO <span className="text-blue-600 tracking-tight not-italic">LAB.</span></h1>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2">
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => navigate('/stegno')} className="px-8 py-3.5 bg-blue-600 dark:bg-blue-500 text-white rounded-full font-black uppercase tracking-widest text-[13px] flex items-center gap-2 transition-shadow shadow-[0_0_20px_rgba(37,99,235,0.4)]">
@@ -391,28 +373,31 @@ const LandingPage = () => {
         <motion.div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 cursor-pointer hover:text-blue-500 transition-colors" animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2 }} onClick={scrollToStart}><ChevronDown /></motion.div>
       </section> 
 
-      <Section id="framework-intro" title="Double Defense" subtitle="Architecture for Healthcare Data Integrity">
+      <Section id="framework-intro" title="Medical Image Protection" subtitle="Secure RGB Image Steganography Framework">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 text-left">
-            <h3 className="text-3xl font-black italic text-slate-900 dark:text-white flex items-center gap-3"><Layers className="text-blue-500" /> Hybrid Security</h3>
-            <p className="text-slate-800 dark:text-slate-400 text-lg leading-relaxed font-light italic">Protecting medical images requires more than encryption. Our <span className="text-blue-400 font-bold">Dual-Layer Framework</span> first encrypts patient metadata (Layer 1) and then conceals that ciphertext within the pixels of the medical image (Layer 2).</p>
+            <h3 className="text-3xl font-black italic text-slate-900 dark:text-white flex items-center gap-3"><Layers className="text-blue-500" /> Secure Medical Embedding</h3>
+            <p className="text-slate-800 dark:text-slate-400 text-lg leading-relaxed font-light italic">The proposed framework securely embeds confidential medical images inside RGB cover images using K-bit LSB techniques while preserving image quality, imperceptibility, and data integrity.</p>
             <div className="grid grid-cols-2 gap-4"> 
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/5"><Eye className="text-blue-500 mb-2" /><p className="text-2xl font-black text-slate-900 dark:text-white italic">0.0%</p><p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Visual Loss</p></div>
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/5"><ShieldCheck className="text-blue-500 mb-2" /><p className="text-2xl font-black text-slate-900 dark:text-white italic">K-LSB</p><p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Encryption Standard</p></div>
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/5"><Eye className="text-blue-500 mb-2" /><p className="text-2xl font-black text-slate-900 dark:text-white italic">0.0%</p><p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Image Imperceptibility</p></div>
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/5"><ShieldCheck className="text-blue-500 mb-2" /><p className="text-2xl font-black text-slate-900 dark:text-white italic">K-LSB</p><p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Embedding Technique</p></div>
             </div> 
           </div> 
           <StegoScanner /> 
         </div> 
       </Section> 
 
-      <Section title="Carrier Mediums" subtitle="Medical data types supported by our security suite.">
+      <Section title="Supported Image Format" subtitle="RGB medical image support for secure image embedding and extraction.">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { id: 'img', title: 'MRI/X-Ray', icon: <ImageIcon />, color: 'blue', desc: 'LSB embedding in medical imaging pixels.' },
-            { id: 'aud', title: 'Clinical Audio', icon: <Music />, color: 'purple', desc: 'Hidden data in diagnostic voice records.' },
-            { id: 'vid', title: 'Surgery Video', icon: <Video />, color: 'cyan', desc: 'Concealing data in intra-operative feeds.' },
-            { id: 'txt', title: 'EHR Reports', icon: <Type />, color: 'rose', desc: 'Invisible mapping in patient text files.' },
-          ].map((type) => (
+              {
+                id: 'img',
+                title: 'RGB Medical Images',
+                icon: <ImageIcon />,
+                color: 'blue',
+                desc: 'Secure image-in-image embedding using K-bit LSB steganography.'
+              }
+            ].map((type) => (
             <motion.div key={type.id} whileHover={{ y: -10 }} onClick={() => setSelectedType(type)} className="p-8 bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-white/10 rounded-[2.5rem] cursor-pointer group relative overflow-hidden shadow-xl text-left">
               <div className={`text-${type.color}-500 mb-6 group-hover:scale-110 transition-transform`}>{type.icon}</div>
               <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 italic tracking-tighter uppercase">{type.title}</h3>
@@ -442,7 +427,7 @@ const LandingPage = () => {
           <Lock className="mx-auto mb-6 text-blue-600 opacity-50" size={60} />
           <h2 className="text-5xl font-black mb-4 italic tracking-tighter uppercase text-slate-900 dark:text-white">Security Redefined</h2>
           <p className="text-slate-500 text-lg font-light leading-relaxed mb-10 flex items-center justify-center gap-2">
-            <AlertTriangle size={18} className="text-amber-500" /> Confidentiality is not an option; it is a clinical requirement.
+            <AlertTriangle size={18} className="text-amber-500" /> Preserving medical image confidentiality and quality is essential in secure healthcare systems.
           </p>
           <div className="h-px w-20 bg-blue-600 mx-auto mb-6" />
           <p className="text-[10px] text-slate-800 dark:text-slate-400 uppercase font-bold tracking-[0.5em] flex items-center justify-center gap-2">
